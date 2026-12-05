@@ -1,9 +1,9 @@
 // =============================================================================
 // Конфигурация облака Supabase для My Space (Aris Space)
-// Заполни один раз и скопируй этот же файл в папку github-pages/ перед загрузкой
-// Где взять: Supabase -> Project Settings -> Data API (Project URL) и API Keys (Publishable / anon key)
+// Публичный Publishable Key безопасен для клиентского кода — доступ к данным
+// строго защищён авторизацией и политиками Row Level Security (RLS) в Supabase.
 // =============================================================================
 window.ARIS_CLOUD_CONFIG = {
-  supabaseUrl: '',
-  supabaseAnonKey: ''
+  supabaseUrl: 'https://knuzingdudkwtzdvdjej.supabase.co',
+  supabaseAnonKey: 'sb_publishable_Ui5DhKHUI-Rno5BSc-Ol5A_bSSeOt1k'
 };
