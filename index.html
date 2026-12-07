@@ -4430,14 +4430,309 @@
       color: var(--text-muted);
       user-select: none;
     }
+    .mobile-page-title { display: none; }
+    .mobile-fab { display: none; }
+    .mobile-more-handle {
+      display: none;
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(var(--card-border-rgb), 0.35);
+      margin: 0 auto 12px;
+      grid-column: 1 / -1;
+    }
+    .mobile-more-heading {
+      display: none;
+      grid-column: 1 / -1;
+      font-size: 0.78rem;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+    .mobile-more-divider {
+      display: none;
+      grid-column: 1 / -1;
+      height: 1px;
+      background: rgba(var(--card-border-rgb), 0.16);
+      margin: 4px 0;
+    }
+
     @media (max-width: 767px) {
-      .nav-right { gap: 4px; }
+      html, body {
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      /* Completely strip heavy backgrounds, animations, weather, stickers, zen mode & decorative chrome on phone */
+      #bg-video,
+      #bg-overlay-layer,
+      .ambient-orb,
+      #weather-canvas-back,
+      #weather-canvas-front,
+      #stickers-stage,
+      .sticker-edit-banner,
+      #atmo-drawer,
+      #zen-exit-bar,
+      #nav-atmo-btn,
+      #nav-stickers-btn,
+      #nav-zen-btn,
+      .hero-tools,
+      .hero-media-wrap,
+      .hero-cover-img,
+      .section-media-bar,
+      .desktop-only-card,
+      #studio-glass-card,
+      #studio-bg-card,
+      .drag-handle,
+      .kbd-hint,
+      .cmd-foot {
+        display: none !important;
+      }
+
+      /* Disable costly GPU blur on mobile for crisp 60/120fps scrolling & battery life */
+      .card, .section-hero, .top-nav, .bottom-nav, .modal-box, .mobile-more-sheet {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+
+      /* Clean, native-feeling Top App Bar */
+      .top-nav {
+        height: 54px;
+        padding: 0 12px;
+        gap: 8px;
+        background: rgba(var(--nav-bg-rgb), 0.96);
+      }
+      .brand { gap: 8px; min-width: 0; flex: 1; }
+      .brand-logo { width: 32px; height: 32px; border-radius: 10px; font-size: 0.92rem; flex-shrink: 0; }
+      #brand-space-name { display: none !important; }
+      .brand .mobile-page-title {
+        display: block !important;
+        font-size: 1rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--text-color);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .nav-right { gap: 6px; }
       #nav-cloud-label-text { display: none; }
-      #nav-cmd-btn { padding: 5px 8px; }
+      #nav-cloud-btn, #nav-cmd-btn {
+        min-height: 36px;
+        min-width: 36px;
+        padding: 6px 10px;
+        border-radius: 11px;
+        font-size: 0.9rem;
+      }
+      .mini-timer-pill { padding: 5px 9px; font-size: 0.76rem; }
+
+      /* Main content spacing & zero horizontal overflow */
+      .app-main {
+        padding: 12px 12px calc(92px + env(safe-area-inset-bottom));
+      }
       .grid-main > *, .grid-cal > *, .card { min-width: 0; max-width: 100%; }
-      .card-header { flex-wrap: wrap; gap: 8px; }
-      .task-item { flex-wrap: wrap; }
-      .task-actions { flex-wrap: wrap; }
+      .card {
+        padding: 14px;
+        border-radius: 16px;
+        background: rgba(var(--card-bg-rgb), 0.94);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+      }
+      .card-header { flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+      .card-title { font-size: 0.98rem; }
+      .card-subtitle { font-size: 0.76rem; }
+
+      /* Compact, high-signal Section Hero (so tasks appear immediately above the fold) */
+      .section-hero {
+        padding: 14px 14px;
+        margin-bottom: 14px;
+        border-radius: 18px;
+        gap: 10px;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+      }
+      .section-hero::before { display: none; }
+      .hero-eyebrow { font-size: 0.7rem; margin-bottom: 2px; }
+      .hero-title { font-size: 1.25rem; line-height: 1.2; margin-bottom: 0; }
+      .hero-sub { display: none; }
+      .hero-stats {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .hero-stat {
+        min-width: 0;
+        padding: 8px 10px;
+        border-radius: 12px;
+      }
+      .hero-stat-val { font-size: 1.05rem; line-height: 1.2; }
+      .hero-stat-lbl { font-size: 0.68rem; }
+
+      /* Smooth horizontal swipe strip for section subtabs */
+      .subtabs {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px;
+        margin-bottom: 14px;
+        padding-bottom: 2px;
+      }
+      .subtabs::-webkit-scrollbar { display: none; }
+      .subtab-btn {
+        flex-shrink: 0;
+        padding: 8px 13px;
+        font-size: 0.82rem;
+        border-radius: 11px;
+        min-height: 38px;
+      }
+
+      /* Prevent iOS Safari auto-zoom on form focus (must be >= 16px) */
+      input[type="text"], input[type="email"], input[type="password"],
+      input[type="number"], input[type="date"], input[type="time"],
+      input[type="month"], input[type="url"], input[type="search"],
+      select, textarea {
+        font-size: 16px !important;
+        min-height: 42px;
+      }
+
+      /* Touch-friendly task items */
+      .task-item {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        padding: 12px;
+        gap: 10px;
+      }
+      .task-check {
+        width: 26px;
+        height: 26px;
+        border-radius: 8px;
+        font-size: 0.86rem;
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+      .task-body { flex: 1; min-width: 0; }
+      .task-title { font-size: 0.94rem; line-height: 1.35; }
+      .task-actions {
+        width: 100%;
+        display: flex;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding-top: 8px;
+        margin-top: 2px;
+        border-top: 1px solid rgba(var(--card-border-rgb), 0.12);
+      }
+      .task-actions .btn-xs {
+        min-height: 32px;
+        min-width: 34px;
+        padding: 5px 10px;
+        font-size: 0.82rem;
+      }
+
+      /* Polished Bottom Navigation Bar */
+      .bottom-nav {
+        background: rgba(var(--nav-bg-rgb), 0.97);
+        padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
+        box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.28);
+      }
+      .bnav-btn {
+        position: relative;
+        min-height: 48px;
+        padding: 6px 2px;
+        font-size: 0.67rem;
+        gap: 3px;
+      }
+      .bnav-btn:active { transform: scale(0.93); }
+      .bnav-btn.active {
+        color: var(--accent-text);
+        background: rgba(var(--card-border-rgb), 0.14);
+      }
+      .bnav-btn.active::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 22%;
+        right: 22%;
+        height: 3px;
+        border-radius: 0 0 4px 4px;
+        background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+      }
+
+      /* Enhanced More Sheet */
+      .mobile-more-handle,
+      .mobile-more-heading,
+      .mobile-more-divider { display: block; }
+      .mobile-more-sheet {
+        padding: 12px 16px calc(22px + env(safe-area-inset-bottom));
+        gap: 9px;
+      }
+      .mobile-more-sheet .btn {
+        min-height: 50px;
+        justify-content: flex-start;
+        gap: 10px;
+        padding: 12px 14px !important;
+        font-size: 0.9rem;
+        border-radius: 14px;
+      }
+      .mobile-more-sheet .btn svg {
+        width: 19px;
+        height: 19px;
+        flex-shrink: 0;
+      }
+
+      /* Context-Aware Floating Quick-Add Button (FAB) */
+      .mobile-fab {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        position: fixed;
+        right: 14px;
+        bottom: calc(74px + env(safe-area-inset-bottom));
+        z-index: 92;
+        height: 50px;
+        min-width: 50px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+        color: #ffffff;
+        font-family: inherit;
+        font-size: 0.88rem;
+        font-weight: 800;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+        cursor: pointer;
+        transition: transform 0.14s ease, opacity 0.18s ease;
+      }
+      .mobile-fab:active { transform: scale(0.94); }
+      .mobile-fab.hidden { display: none !important; }
+
+      /* Native Bottom-Sheet Modals on Phone */
+      .modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+        background: rgba(4, 8, 18, 0.68);
+      }
+      .modal-box {
+        max-width: 100%;
+        width: 100%;
+        max-height: 88dvh;
+        border-radius: 22px 22px 0 0;
+        padding: 18px 16px calc(22px + env(safe-area-inset-bottom));
+        animation: slideUp 0.2s ease;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+      }
+      .modal-head .btn-icon { width: 38px; height: 38px; }
+
+      /* Mobile Command/Search Palette */
+      .cmd-backdrop { padding: 12px 10px; }
+      .cmd-box { border-radius: 18px; }
+      .cmd-list { max-height: 62dvh; }
+      .cmd-item { padding: 11px 12px; min-height: 44px; }
     }
   </style>
 </head>
@@ -4455,6 +4750,7 @@
     <div class="brand" onclick="navigate('dashboard')">
       <div class="brand-logo" id="brand-logo-letter">A</div>
       <span id="brand-space-name">Aris Space</span>
+      <span class="mobile-page-title" id="mobile-page-title">Главная</span>
     </div>
     <nav class="nav-links" id="desktop-nav"></nav>
     <div class="nav-right">
@@ -4504,6 +4800,9 @@
 
   <!-- Mobile Bottom Navigation -->
   <nav class="bottom-nav" id="mobile-nav"></nav>
+
+  <!-- Mobile Context Quick-Add Button (FAB) -->
+  <button type="button" class="mobile-fab" id="mobile-fab" onclick="runMobileQuickAction()" aria-label="Быстро добавить"></button>
 
   <!-- Mobile "More" Sheet -->
   <div class="mobile-more-drawer" id="mobile-more-drawer" onclick="if(event.target===this) toggleMobileMore(false)">
@@ -5892,14 +6191,16 @@
       const bgCfg = getEffectiveBgConfig(ui.tab);
       const root = document.documentElement;
       const light = isColorLight(t.cardBg);
+      const mobileClean = typeof isMobilePhoneUi === 'function' && isMobilePhoneUi();
+      document.body.classList.toggle('mobile-clean', mobileClean);
       const perf = getPerfMode();
-      const effBgBlur = Number(bgCfg.bgBlur ?? 0);
-      const effCardBlur = perf === 'eco' ? Math.min(8, Number(t.cardBlur ?? 16)) : Number(t.cardBlur ?? 16);
-      const skipCardBlur = effCardBlur <= 0 || (Number(t.cardOpacity ?? 78) >= 98 && Number(t.navOpacity ?? 78) >= 98) || perf === 'eco';
+      const effBgBlur = mobileClean ? 0 : Number(bgCfg.bgBlur ?? 0);
+      const effCardBlur = mobileClean ? 0 : (perf === 'eco' ? Math.min(8, Number(t.cardBlur ?? 16)) : Number(t.cardBlur ?? 16));
+      const skipCardBlur = mobileClean || effCardBlur <= 0 || (Number(t.cardOpacity ?? 78) >= 98 && Number(t.navOpacity ?? 78) >= 98) || perf === 'eco';
 
       document.body.classList.toggle('light-theme', light);
-      document.body.classList.toggle('has-bg-blur', effBgBlur > 0);
-      document.body.classList.toggle('no-orbs', t.showOrbs === false || bgCfg.bgType === 'media');
+      document.body.classList.toggle('has-bg-blur', !mobileClean && effBgBlur > 0);
+      document.body.classList.toggle('no-orbs', mobileClean || t.showOrbs === false || bgCfg.bgType === 'media');
       document.body.classList.toggle('no-card-blur', skipCardBlur);
       if (document.body.getAttribute('data-btn-style') !== (t.btnStyle || 'gradient')) {
         document.body.setAttribute('data-btn-style', t.btnStyle || 'gradient');
@@ -5911,17 +6212,17 @@
       setRootVar(root, '--bg-angle', (bgCfg.bgAngle ?? t.bgAngle ?? 135) + 'deg');
       setRootVar(root, '--bg-blur', effBgBlur + 'px');
 
-      const ovAlpha = (bgCfg.bgType === 'media' ? (bgCfg.bgOverlay ?? 35) : 0) / 100;
+      const ovAlpha = mobileClean ? 0 : ((bgCfg.bgType === 'media' ? (bgCfg.bgOverlay ?? 35) : 0) / 100);
       setRootVar(root, '--bg-overlay', light ? `rgba(255,255,255,${ovAlpha})` : `rgba(6,10,20,${ovAlpha})`);
 
       setRootVar(root, '--card-bg-rgb', hexToRgb(t.cardBg));
       setRootVar(root, '--nav-bg-rgb', hexToRgb(t.navBg || t.cardBg));
-      setRootVar(root, '--card-opacity', (t.cardOpacity ?? 78) / 100);
-      setRootVar(root, '--nav-opacity', (t.navOpacity ?? 78) / 100);
-      setRootVar(root, '--hero-opacity', (t.heroOpacity ?? 92) / 100);
+      setRootVar(root, '--card-opacity', mobileClean ? Math.max(0.92, (t.cardOpacity ?? 78) / 100) : (t.cardOpacity ?? 78) / 100);
+      setRootVar(root, '--nav-opacity', mobileClean ? Math.max(0.95, (t.navOpacity ?? 78) / 100) : (t.navOpacity ?? 78) / 100);
+      setRootVar(root, '--hero-opacity', mobileClean ? Math.max(0.94, (t.heroOpacity ?? 92) / 100) : (t.heroOpacity ?? 92) / 100);
       setRootVar(root, '--hero-text', t.headerText || '#ffffff');
-      setRootVar(root, '--orb-opacity', t.showOrbs === false ? '0' : '0.24');
-      setRootVar(root, '--text-shadow', t.textShadow ? (light ? '0 1px 4px rgba(255,255,255,0.85)' : '0 1px 6px rgba(0,0,0,0.85)') : 'none');
+      setRootVar(root, '--orb-opacity', (mobileClean || t.showOrbs === false) ? '0' : '0.24');
+      setRootVar(root, '--text-shadow', (!mobileClean && t.textShadow) ? (light ? '0 1px 4px rgba(255,255,255,0.85)' : '0 1px 6px rgba(0,0,0,0.85)') : 'none');
 
       setRootVar(root, '--card-blur', effCardBlur + 'px');
       setRootVar(root, '--card-radius', (t.cardRadius ?? 20) + 'px');
@@ -5995,7 +6296,7 @@
 
       const videoPref = typeof getDeviceVideoMode === 'function' ? getDeviceVideoMode() : 'auto';
       const avoidVideo = typeof shouldAvoidBgVideo === 'function' ? shouldAvoidBgVideo() : false;
-      const bgSig = `${bgCfg.bgType || 'gradient'}|${bgCfg.bgColor || t.bgColor}|${bgCfg.bgGrad1 || t.bgGrad1}|${bgCfg.bgGrad2 || t.bgGrad2}|${bgCfg.bgAngle ?? t.bgAngle ?? 135}|${bgCfg.bgMediaUrl || ''}|${bgCfg.bgMediaKind || ''}|${bgCfg.bgMediaFit || 'cover'}|${videoPref}|${avoidVideo ? 1 : 0}`;
+      const bgSig = `${mobileClean ? 'm' : 'd'}|${bgCfg.bgType || 'gradient'}|${bgCfg.bgColor || t.bgColor}|${bgCfg.bgGrad1 || t.bgGrad1}|${bgCfg.bgGrad2 || t.bgGrad2}|${bgCfg.bgAngle ?? t.bgAngle ?? 135}|${mobileClean ? '' : (bgCfg.bgMediaUrl || '')}|${mobileClean ? '' : (bgCfg.bgMediaKind || '')}|${bgCfg.bgMediaFit || 'cover'}|${videoPref}|${avoidVideo ? 1 : 0}`;
       if (forceMedia || bgSig !== lastAppliedBgSig) {
         lastAppliedBgSig = bgSig;
         const bgEl = document.getElementById('bg-layer');
@@ -6006,11 +6307,16 @@
             vidEl.pause();
             vidEl.style.display = 'none';
           }
+          if (mobileClean && vidEl.getAttribute('src')) {
+            vidEl.removeAttribute('src');
+            delete vidEl.dataset.currentRef;
+            try { vidEl.load(); } catch {}
+          }
         };
         const applyStaticOrGradientFallback = async (mediaRef) => {
           stopBgVideo();
           const vModeNow = typeof getDeviceVideoMode === 'function' ? getDeviceVideoMode() : 'auto';
-          const thumbRef = vModeNow === 'gradient'
+          const thumbRef = (mobileClean || vModeNow === 'gradient')
             ? ''
             : (typeof findWallpaperFallbackThumb === 'function' ? findWallpaperFallbackThumb(mediaRef) : '');
           const thumbSrc = thumbRef ? await resolveMediaRef(thumbRef) : '';
@@ -6024,7 +6330,17 @@
           }
         };
 
-        if (bgCfg.bgType === 'solid') {
+        if (mobileClean) {
+          stopBgVideo();
+          if (t.bgType === 'solid') {
+            bgEl.style.backgroundImage = 'none';
+            bgEl.style.backgroundColor = t.bgColor || '#0b1020';
+          } else {
+            bgEl.style.backgroundColor = t.bgColor || '#0b1020';
+            bgEl.style.backgroundImage = `linear-gradient(${t.bgAngle ?? 135}deg, ${t.bgGrad1 || t.bgColor || '#0b1020'}, ${t.bgGrad2 || t.bgColor || '#181436'})`;
+            bgEl.style.backgroundSize = 'cover';
+          }
+        } else if (bgCfg.bgType === 'solid') {
           stopBgVideo();
           bgEl.style.backgroundImage = 'none';
           bgEl.style.backgroundColor = bgCfg.bgColor || t.bgColor;
@@ -6113,12 +6429,22 @@
           </button>
         `;
 
-        sheet.innerHTML = moreIds.map(id => {
-          const it = NAV_ITEMS.find(x => x.id === id);
-          return `<button class="btn btn-soft" data-snav-id="${id}" style="padding:14px;" onclick="toggleMobileMore(false);navigate('${id}')">${it.icon}<span>${it.label}</span></button>`;
-        }).join('');
+        sheet.innerHTML = `
+          <div class="mobile-more-handle"></div>
+          <div class="mobile-more-heading">Все разделы</div>
+          ${moreIds.map(id => {
+            const it = NAV_ITEMS.find(x => x.id === id);
+            return `<button class="btn btn-soft" data-snav-id="${id}" style="padding:14px;" onclick="toggleMobileMore(false);navigate('${id}')">${it.icon}<span>${it.label}</span></button>`;
+          }).join('')}
+          <div class="mobile-more-divider"></div>
+          <button class="btn btn-soft" style="padding:12px;" onclick="toggleMobileMore(false);openCommandPalette()">🔍<span>Быстрый поиск</span></button>
+          <button class="btn btn-soft" style="padding:12px;" onclick="toggleMobileMore(false);openCloudModal()">☁️<span>Облако и аккаунт</span></button>
+        `;
         navBuilt = true;
       }
+
+      const mobTitleEl = document.getElementById('mobile-page-title');
+      if (mobTitleEl) mobTitleEl.textContent = getTabLabel(ui.tab);
 
       desktop.querySelectorAll('[data-nav-id]').forEach(btn => {
         btn.classList.toggle('active', btn.getAttribute('data-nav-id') === ui.tab);
@@ -17279,7 +17605,7 @@
         </div>
 
         <!-- Ultra Transparency & Glassmorphism Control -->
-        <div class="card mb-16">
+        <div class="card mb-16" id="studio-glass-card">
           <div class="card-header">
             <div>
               <div class="card-title">💎 Прозрачность интерфейса (чтобы было видно фон)</div>
@@ -18309,6 +18635,10 @@
 
     function injectSectionExtras(tabId) {
       const root = document.getElementById('app-root');
+      if (typeof isMobilePhoneUi === 'function' && isMobilePhoneUi()) {
+        hydrateMediaElements(root);
+        return;
+      }
       const hero = root.querySelector('.section-hero');
       if (hero) {
         const heroLeft = hero.querySelector('.hero-left');
@@ -18415,6 +18745,11 @@
     function renderStickers() {
       const stage = document.getElementById('stickers-stage');
       if (!stage) return;
+      if (typeof isMobilePhoneUi === 'function' && isMobilePhoneUi()) {
+        document.body.classList.remove('sticker-edit-mode');
+        stage.innerHTML = '';
+        return;
+      }
       document.body.classList.toggle('sticker-edit-mode', ui.stickerEditMode);
       updateNavStickersBadge();
 
@@ -19769,6 +20104,15 @@
       const cFront = document.getElementById('weather-canvas-front');
       const navBtn = document.getElementById('nav-atmo-btn');
 
+      if (typeof isMobilePhoneUi === 'function' && isMobilePhoneUi()) {
+        weatherRuntime.running = false;
+        weatherRuntime.cfgKey = 'mobile-off';
+        if (weatherRuntime.rafId) { cancelAnimationFrame(weatherRuntime.rafId); weatherRuntime.rafId = null; }
+        if (cBack) cBack.style.display = 'none';
+        if (cFront) cFront.style.display = 'none';
+        return;
+      }
+
       if (navBtn) {
         const isOn = cfg.type !== 'off';
         navBtn.classList.toggle('weather-on', isOn);
@@ -20999,6 +21343,7 @@
       renderStickers();
       updateTimerUI();
       syncZenBar();
+      if (typeof syncMobileQuickFab === 'function') syncMobileQuickFab();
     }
 
     // =========================================================================
@@ -21026,6 +21371,82 @@
       const v = localStorage.getItem(DEVICE_VIDEO_MODE_KEY);
       return (v === 'auto' || v === 'off' || v === 'gradient' || v === 'on') ? v : 'auto';
     }
+
+    function isMobilePhoneUi() {
+      try {
+        if (window.matchMedia) return window.matchMedia('(max-width: 767px)').matches;
+      } catch {}
+      return (window.innerWidth || 1024) <= 767;
+    }
+
+    function isDesktopOnlyDecorMediaKey(key) {
+      if (!key || typeof key !== 'string') return false;
+      return key === 'bg_media'
+        || key.startsWith('bg_')
+        || key.startsWith('bgimg_')
+        || key.startsWith('bgthumb_')
+        || key.startsWith('bgvid')
+        || key.startsWith('stk_')
+        || key.startsWith('hero_')
+        || key.startsWith('sec_');
+    }
+
+    function getMobileQuickActionConfig() {
+      switch (ui.tab) {
+        case 'dashboard':
+          return { label: '+ Задача', fn: () => openTaskModal(null, 'day') };
+        case 'calendar':
+          return { label: '+ Событие', fn: () => openAppointmentModal(null, ui.calSelected || todayISO(0)) };
+        case 'english':
+          return { label: '+ Слово', fn: () => openVocabModal() };
+        case 'study':
+          if (ui.studySub === 'books') return { label: '+ Книга', fn: () => openBookModal() };
+          if (ui.studySub === 'anime') return { label: '+ Аниме', fn: () => openAnimeModal() };
+          return { label: '+ Вопрос', fn: () => openCbrModal() };
+        case 'health':
+          if (ui.healthSub === 'workouts') return { label: '+ Тренировка', fn: () => openWorkoutModal() };
+          if (ui.healthSub === 'sleep') return { label: '+ Сон', fn: () => openSleepModal() };
+          if (ui.healthSub === 'recipes') return { label: '+ Рецепт', fn: () => openRecipeModal() };
+          return { label: '+ Питание', fn: () => openMealModal() };
+        case 'finance':
+          return { label: '+ Операция', fn: () => openTxModal() };
+        case 'coding':
+          return { label: '+ Задача', fn: () => openCodingTaskModal() };
+        case 'vibecoding':
+          return { label: '+ Проект', fn: () => openVibeProjectModal() };
+        default:
+          return null;
+      }
+    }
+
+    function syncMobileQuickFab() {
+      const fab = document.getElementById('mobile-fab');
+      if (!fab) return;
+      const cfg = isMobilePhoneUi() ? getMobileQuickActionConfig() : null;
+      if (!cfg) {
+        fab.classList.add('hidden');
+        return;
+      }
+      fab.textContent = cfg.label;
+      fab.setAttribute('aria-label', cfg.label);
+      fab.classList.remove('hidden');
+    }
+
+    function runMobileQuickAction() {
+      const cfg = getMobileQuickActionConfig();
+      if (cfg && typeof cfg.fn === 'function') cfg.fn();
+    }
+
+    let lastMobileUiFlag = isMobilePhoneUi();
+    window.addEventListener('resize', () => {
+      const nowMob = isMobilePhoneUi();
+      if (nowMob === lastMobileUiFlag) return;
+      lastMobileUiFlag = nowMob;
+      document.body.classList.toggle('mobile-clean', nowMob);
+      applyTheme(true);
+      syncWeatherEngine();
+      renderApp();
+    });
 
     function isMobileLikeDevice() {
       try {
@@ -21435,7 +21856,12 @@
       const refKeys = collectReferencedIdbKeys(state);
       if (!refKeys.length) return;
       const localEntries = await idbGetAllEntries();
-      const missing = refKeys.filter(k => !localEntries[k] && !cloudRt.missingMediaCache.has(k));
+      const mobClean = isMobilePhoneUi();
+      const missing = refKeys.filter(k =>
+        !localEntries[k]
+        && !cloudRt.missingMediaCache.has(k)
+        && !(mobClean && isDesktopOnlyDecorMediaKey(k))
+      );
       if (!missing.length) return;
 
       // Prioritize fonts and backgrounds first
@@ -21964,16 +22390,22 @@
             <button class="btn btn-soft btn-sm" onclick="handleCloudForcePull()">⬇️ Загрузить из облака</button>
           </div>
 
-          <div class="cloud-status-box mb-16">
-            <div class="fw-700 text-sm mb-6">📱 Видео-обои на этом устройстве</div>
-            <div class="text-xs text-muted mb-8">На телефоне по умолчанию используются лёгкие статичные превью вместо тяжёлых .mp4.</div>
-            <div class="flex gap-6 flex-wrap">
-              <button class="btn btn-xs ${vMode==='auto'?'btn-primary':'btn-soft'}" onclick="setDeviceVideoMode('auto').then(()=>openCloudModal())">Авто</button>
-              <button class="btn btn-xs ${vMode==='off'?'btn-primary':'btn-soft'}" onclick="setDeviceVideoMode('off').then(()=>openCloudModal())">Превью</button>
-              <button class="btn btn-xs ${vMode==='gradient'?'btn-primary':'btn-soft'}" onclick="setDeviceVideoMode('gradient').then(()=>openCloudModal())">Градиент</button>
-              <button class="btn btn-xs ${vMode==='on'?'btn-primary':'btn-soft'}" onclick="setDeviceVideoMode('on').then(()=>openCloudModal())">Видео</button>
+          ${!isMobilePhoneUi() ? `
+            <div class="cloud-status-box mb-16">
+              <div class="fw-700 text-sm mb-6">📱 Видео-обои на этом устройстве</div>
+              <div class="text-xs text-muted mb-8">На ноутбуке видео воспроизводятся локально; на телефоне обои, наклейки и погода автоматически отключены для скорости.</div>
+              <div class="flex gap-6 flex-wrap">
+                <button class="btn btn-xs ${vMode==='auto'?'btn-primary':'btn-soft'}" onclick="setDeviceVideoMode('auto').then(()=>openCloudModal())">Авто</button>
+                <button class="btn btn-xs ${vMode==='off'?'btn-primary':'btn-soft'}" onclick="setDeviceVideoMode('off').then(()=>openCloudModal())">Превью</button>
+                <button class="btn btn-xs ${vMode==='gradient'?'btn-primary':'btn-soft'}" onclick="setDeviceVideoMode('gradient').then(()=>openCloudModal())">Градиент</button>
+                <button class="btn btn-xs ${vMode==='on'?'btn-primary':'btn-soft'}" onclick="setDeviceVideoMode('on').then(()=>openCloudModal())">Видео</button>
+              </div>
             </div>
-          </div>
+          ` : `
+            <div class="cloud-status-box mb-16">
+              <div class="text-xs text-muted">📱 На телефоне включён быстрый режим: анимированные обои, наклейки и погода отключены, чтобы интерфейс работал мгновенно (на ПК/Mac все твои настройки обоев и наклеек сохраняются).</div>
+            </div>
+          `}
 
           <div class="flex justify-between gap-8 flex-wrap">
             <button class="btn btn-soft btn-sm" onclick="handleCloudSignOut(false)">🚪 Выйти (оставить копию тут)</button>
@@ -22075,7 +22507,7 @@
             </div>
             <div class="flex gap-6 flex-wrap">
               ${user ? `<button class="btn btn-soft btn-xs" onclick="cloudSyncNow({quiet:false})">🔄 Синхронизировать</button>` : ''}
-              <button class="btn btn-soft btn-xs" onclick="setDeviceVideoMode('${vMode === 'auto' ? 'gradient' : (vMode === 'gradient' ? 'off' : 'auto')}')">📱 Обои на этом устройстве: ${vMode === 'off' ? 'Превью' : (vMode === 'gradient' ? 'Градиент' : (vMode === 'on' ? 'Видео' : 'Авто'))}</button>
+              ${!isMobilePhoneUi() ? `<button class="btn btn-soft btn-xs" onclick="setDeviceVideoMode('${vMode === 'auto' ? 'gradient' : (vMode === 'gradient' ? 'off' : 'auto')}')">📱 Обои на этом устройстве: ${vMode === 'off' ? 'Превью' : (vMode === 'gradient' ? 'Градиент' : (vMode === 'on' ? 'Видео' : 'Авто'))}</button>` : ''}
             </div>
           </div>
         </div>
