@@ -6867,7 +6867,7 @@
           ${todayAppts.length ? `
             <div class="card mb-10" style="padding:12px;">
               <div class="flex items-center justify-between gap-8 mb-8">
-                <div class="fw-700 text-sm">📌 Сегодня по времени (${todayAppts.length})</div>
+                <div class="fw-700 text-sm">📌 Точно по времени (${todayAppts.length})</div>
                 <button type="button" class="btn btn-soft btn-xs" onclick="openAppointmentModal(null, '${today}')">+ Событие</button>
               </div>
               <div class="flex flex-col gap-6">
@@ -6883,7 +6883,15 @@
                 `).join('')}
               </div>
             </div>
-          ` : ''}
+          ` : `
+            <div class="m-start-bar" style="cursor:default;">
+              <div class="m-start-bar-main">
+                <span>📌 Точно по времени</span>
+                <span class="m-start-goal-snip">· Сегодня свободно</span>
+              </div>
+              <button type="button" class="btn btn-primary btn-xs" onclick="openAppointmentModal(null, '${today}')">+ Событие</button>
+            </div>
+          `}
 
           <div class="card" style="padding:12px;">
             <div class="flex items-center justify-between gap-8 mb-8">
