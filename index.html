@@ -4530,7 +4530,7 @@
 
       /* Main content spacing & zero horizontal overflow */
       .app-main {
-        padding: 12px 12px calc(92px + env(safe-area-inset-bottom));
+        padding: 10px 12px calc(136px + env(safe-area-inset-bottom));
       }
       .grid-main > *, .grid-cal > *, .card { min-width: 0; max-width: 100%; }
       .card {
@@ -4733,6 +4733,278 @@
       .cmd-box { border-radius: 18px; }
       .cmd-list { max-height: 62dvh; }
       .cmd-item { padding: 11px 12px; min-height: 44px; }
+
+      /* Dedicated Native-Style Mobile Dashboard */
+      .m-dash-tabs {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 4px;
+        padding: 4px;
+        margin-bottom: 10px;
+        border-radius: 14px;
+        background: rgba(var(--card-bg-rgb), 0.92);
+        border: 1px solid rgba(var(--card-border-rgb), 0.18);
+      }
+      .m-dash-tab {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        min-height: 36px;
+        padding: 6px 4px;
+        border: none;
+        border-radius: 10px;
+        background: transparent;
+        color: var(--text-muted);
+        font-family: inherit;
+        font-size: 0.78rem;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.15s ease;
+      }
+      .m-dash-tab.active {
+        background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+        color: #ffffff;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+      }
+      .m-dash-tab-cnt {
+        font-size: 0.66rem;
+        font-weight: 750;
+        opacity: 0.85;
+      }
+      .m-day-strip {
+        padding: 12px 14px;
+        margin-bottom: 10px;
+        border-radius: 16px;
+        background: linear-gradient(125deg, rgba(var(--header-grad-1-rgb), 0.94), rgba(var(--header-grad-2-rgb), 0.92));
+        color: var(--hero-text);
+        border: 1px solid rgba(255, 255, 255, 0.16);
+      }
+      .m-day-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 9px;
+      }
+      .m-day-greet {
+        font-size: 1.04rem;
+        font-weight: 850;
+        line-height: 1.18;
+        letter-spacing: -0.02em;
+      }
+      .m-day-date {
+        font-size: 0.7rem;
+        opacity: 0.82;
+        margin-top: 2px;
+      }
+      .m-day-pills {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        flex-shrink: 0;
+      }
+      .m-day-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 5px 9px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        background: rgba(8, 12, 24, 0.26);
+        color: #ffffff;
+        font-family: inherit;
+        font-size: 0.72rem;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .m-day-pill:active { transform: scale(0.95); }
+      .m-day-prog-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.73rem;
+        font-weight: 700;
+      }
+      .m-day-prog-bar {
+        flex: 1;
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.22);
+        overflow: hidden;
+      }
+      .m-day-prog-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: #ffffff;
+        transition: width 0.25s ease;
+      }
+      .m-start-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        border-radius: 14px;
+        background: rgba(var(--card-bg-rgb), 0.94);
+        border: 1px solid rgba(var(--card-border-rgb), 0.18);
+        color: var(--text-color);
+        font-family: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+      .m-start-bar-main {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        flex: 1;
+        font-size: 0.8rem;
+        font-weight: 650;
+      }
+      .m-start-goal-snip {
+        color: var(--text-muted);
+        font-weight: 500;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .m-scale-compact {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .m-scale-compact .scale-btn {
+        flex-direction: row;
+        padding: 8px 6px;
+        gap: 5px;
+        min-height: 38px;
+        font-size: 0.76rem;
+      }
+      .m-cat-strip {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 6px;
+        margin-bottom: 10px;
+        padding-bottom: 2px;
+      }
+      .m-cat-strip::-webkit-scrollbar { display: none; }
+      .m-cat-strip .btn { flex-shrink: 0; padding: 5px 10px; font-size: 0.74rem; min-height: 30px; }
+      .m-quick-form {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+      .m-quick-form input {
+        flex: 1;
+        min-width: 0;
+        padding: 8px 12px !important;
+        min-height: 40px !important;
+      }
+      .m-quick-form button {
+        flex-shrink: 0;
+        min-width: 42px;
+        min-height: 40px;
+        font-size: 1.15rem;
+        padding: 0 12px;
+      }
+      .m-task-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .m-task-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 10px;
+        border-radius: 13px;
+        background: var(--surface-soft);
+        border: 1px solid rgba(var(--card-border-rgb), 0.14);
+        transition: opacity 0.15s ease, background 0.15s ease;
+      }
+      .m-task-row.done { opacity: 0.54; }
+      .m-task-row.done .m-task-title { text-decoration: line-through; }
+      .m-task-row.timing {
+        border-color: rgba(16, 185, 129, 0.55);
+        background: rgba(16, 185, 129, 0.08);
+      }
+      .m-task-main {
+        flex: 1;
+        min-width: 0;
+        cursor: pointer;
+      }
+      .m-task-title {
+        font-size: 0.9rem;
+        font-weight: 650;
+        line-height: 1.3;
+        word-break: break-word;
+      }
+      .m-task-sub {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 3px;
+        font-size: 0.72rem;
+        color: var(--text-muted);
+      }
+      .m-task-play {
+        flex-shrink: 0;
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        border: 1px solid rgba(var(--success-rgb), 0.36);
+        background: rgba(var(--success-rgb), 0.14);
+        color: var(--success);
+        font-size: 0.8rem;
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+      }
+      .m-task-play:active { transform: scale(0.92); }
+      .m-appt-row {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        padding: 8px 10px;
+        border-radius: 12px;
+        background: var(--surface-soft);
+        border: 1px solid rgba(var(--card-border-rgb), 0.15);
+        cursor: pointer;
+      }
+      .m-appt-time {
+        font-size: 0.78rem;
+        font-weight: 800;
+        color: var(--accent-text);
+        font-variant-numeric: tabular-nums;
+        flex-shrink: 0;
+      }
+      .m-heat-grid {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .m-heat-grid .heat-cell {
+        height: 36px;
+        border-radius: 10px;
+        font-size: 0.8rem;
+      }
+      .m-timer-big {
+        font-size: 3.1rem;
+        font-weight: 850;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.03em;
+        padding: 16px 0 18px;
+      }
     }
   </style>
 </head>
@@ -4754,7 +5026,7 @@
     </div>
     <nav class="nav-links" id="desktop-nav"></nav>
     <div class="nav-right">
-      <button class="mini-timer-pill" id="mini-timer-pill" onclick="navigate('dashboard')" title="Перейти к таймеру">
+      <button class="mini-timer-pill" id="mini-timer-pill" onclick="if(typeof isMobilePhoneUi==='function'&&isMobilePhoneUi()){ui.dashMobSub='timer';}navigate('dashboard');if(ui.tab==='dashboard'&&typeof isMobilePhoneUi==='function'&&isMobilePhoneUi())renderApp();" title="Перейти к таймеру">
         <span class="pulse-dot"></span>
         <span id="mini-timer-text">00:00</span>
       </button>
@@ -5573,6 +5845,9 @@
     let state = loadState();
     let ui = {
       tab: 'dashboard',
+      dashMobSub: 'today', // today | week | timer | review
+      mobStartOpen: null, // null = auto (open until energy or mood picked)
+      mobHideDoneTasks: false,
       taskScope: 'day',
       calYear: new Date().getFullYear(),
       calMonth: new Date().getMonth(),
@@ -6483,6 +6758,300 @@
     // =========================================================================
     let dragTaskId = null;
 
+    function renderMobileDashboard(ctx) {
+      const {
+        today, log, dayTasks, doneDay, pctDay, todayTracked, sched,
+        scopeTasks, weekTasks, weekDone, weekPct, taskCategories,
+        filteredTasks, hdToday, todayAppts, wod, eInfo, mInfo, heatHtml, estTotalMin
+      } = ctx;
+
+      const sub = ui.dashMobSub || 'today';
+      const setSub = (s) => `ui.dashMobSub='${s}';renderApp();window.scrollTo({top:0,behavior:'instant'});`;
+
+      const renderMobTaskRow = (t) => {
+        const isTiming = ui.timer.running && ui.timer.taskId === t.id;
+        return `
+          <div class="m-task-row ${t.done ? 'done' : ''} ${isTiming ? 'timing' : ''}">
+            <button type="button" class="task-check ${t.done ? 'checked' : ''}" onclick="toggleTask('${t.id}')" aria-label="Отметить задачу">${t.done ? '✓' : ''}</button>
+            <div class="m-task-main" onclick="openTaskModal('${t.id}')">
+              <div class="m-task-title">${esc(t.title)}</div>
+              <div class="m-task-sub">
+                <span>${esc(t.category || 'Общее')}</span>
+                ${t.estMinutes ? `<span>· ~${t.estMinutes}м</span>` : ''}
+                ${t.trackedSec ? `<span style="color:var(--success);font-weight:700;">· ▶ ${formatMinutesShort(t.trackedSec)}</span>` : ''}
+                ${t.subTarget > 1 ? `
+                  <span class="sub-pips" onclick="event.stopPropagation()">
+                    ${Array.from({length: t.subTarget}, (_, i) => `
+                      <button type="button" class="sub-pip ${i < (t.subCount || 0) ? 'filled' : ''}" onclick="toggleTaskSubPip('${t.id}', ${i})">${i+1}</button>
+                    `).join('')}
+                  </span>
+                ` : ''}
+              </div>
+            </div>
+            <button type="button" class="m-task-play" onclick="event.stopPropagation();${isTiming ? `ui.dashMobSub='timer';renderApp()` : `startTimerForTask('${t.id}')`}" title="${isTiming ? 'Открыть таймер' : 'Запустить таймер'}">${isTiming ? '⏱' : '▶'}</button>
+          </div>
+        `;
+      };
+
+      const startExpanded = ui.mobStartOpen === true || (ui.mobStartOpen === null && !log.energy && !log.mood);
+      const visibleDayTasks = ui.mobHideDoneTasks ? filteredTasks.filter(t => !t.done) : filteredTasks;
+
+      const renderStartBlock = (allowCollapse) => `
+        <div class="card mb-10" style="padding:12px;">
+          <div class="flex items-center justify-between gap-8 mb-10">
+            <div class="fw-700 text-sm">🌅 Старт дня</div>
+            <div class="flex items-center gap-6">
+              <button type="button" class="btn btn-soft btn-xs" onclick="addWater(250)">💧 ${hdToday.waterMl || 0} мл (+250)</button>
+              ${allowCollapse ? `<button type="button" class="btn btn-soft btn-xs" onclick="ui.mobStartOpen=false;renderApp()">▴</button>` : ''}
+            </div>
+          </div>
+          <div class="mb-8">
+            <div class="text-xs text-muted mb-4">⚡ Энергия</div>
+            <div class="m-scale-compact">
+              ${ENERGY_LEVELS.map(lv => {
+                const act = normMetric3(log.energy) === lv.val;
+                return `<button type="button" class="scale-btn ${act ? 'active' : ''}" style="${act ? `background:${lv.color};color:${lv.text};` : `border-color:${lv.color}55;`}" onclick="setDailyMetric('energy', ${lv.val})"><span>${lv.emoji}</span><span>${lv.label}</span></button>`;
+              }).join('')}
+            </div>
+          </div>
+          <div class="mb-8">
+            <div class="text-xs text-muted mb-4">😊 Настроение</div>
+            <div class="m-scale-compact">
+              ${MOOD_LEVELS.map(lv => {
+                const act = normMetric3(log.mood) === lv.val;
+                return `<button type="button" class="scale-btn ${act ? 'active' : ''}" style="${act ? `background:${lv.color};color:${lv.text};` : `border-color:${lv.color}55;`}" onclick="setDailyMetric('mood', ${lv.val})"><span>${lv.emoji}</span><span>${lv.label}</span></button>`;
+              }).join('')}
+            </div>
+          </div>
+          <div>
+            <div class="text-xs text-muted mb-4">🎯 Одно главное дело дня</div>
+            <div class="flex items-center gap-8">
+              <button type="button" class="task-check ${log.mainGoalDone ? 'checked' : ''}" onclick="toggleMainGoal()">${log.mainGoalDone ? '✓' : ''}</button>
+              <input type="text" value="${esc(log.mainGoal)}" placeholder="Что сделает этот день успешным?" onchange="setDailyMetric('mainGoal', this.value)" />
+            </div>
+          </div>
+        </div>
+      `;
+
+      let bodyHtml = '';
+      if (sub === 'today') {
+        bodyHtml = `
+          <div class="m-day-strip">
+            <div class="m-day-top">
+              <div style="min-width:0;">
+                <div class="m-day-greet">${getGreeting()}, ${esc(state.profile.name)}!</div>
+                <div class="m-day-date">${esc(formatDateRu(today))}</div>
+              </div>
+              <div class="m-day-pills">
+                <button type="button" class="m-day-pill" onclick="addWater(250)" title="Добавить стакан воды +250 мл">💧 ${hdToday.waterMl || 0}</button>
+                <button type="button" class="m-day-pill" onclick="${setSub('week')}" title="Открыть график">🔥 ${sched.totalDays}д</button>
+              </div>
+            </div>
+            <div class="m-day-prog-row">
+              <span>${doneDay}/${dayTasks.length} (${pctDay}%)</span>
+              <div class="m-day-prog-bar"><div class="m-day-prog-fill" style="width:${pctDay}%;"></div></div>
+              <button type="button" style="background:none;border:none;color:inherit;font:inherit;cursor:pointer;padding:0;white-space:nowrap;" onclick="${setSub('timer')}">⏱ ${formatMinutesShort(todayTracked)}</button>
+            </div>
+          </div>
+
+          ${startExpanded ? renderStartBlock(true) : `
+            <button type="button" class="m-start-bar" onclick="ui.mobStartOpen=true;renderApp()">
+              <div class="m-start-bar-main">
+                <span>${eInfo ? eInfo.emoji : '⚡'} ${eInfo ? eInfo.label : '—'} · ${mInfo ? mInfo.emoji : '😊'} ${mInfo ? mInfo.label : '—'}</span>
+                <span class="m-start-goal-snip">${log.mainGoal ? `· ${log.mainGoalDone ? '✓ ' : '🎯 '}${esc(log.mainGoal)}` : '· Задать фокус'}</span>
+              </div>
+              <span class="text-xs text-muted">▾</span>
+            </button>
+          `}
+
+          ${todayAppts.length ? `
+            <div class="card mb-10" style="padding:12px;">
+              <div class="flex items-center justify-between gap-8 mb-8">
+                <div class="fw-700 text-sm">📌 Сегодня по времени (${todayAppts.length})</div>
+                <button type="button" class="btn btn-soft btn-xs" onclick="openAppointmentModal(null, '${today}')">+ Событие</button>
+              </div>
+              <div class="flex flex-col gap-6">
+                ${todayAppts.map(a => `
+                  <div class="m-appt-row" onclick="openAppointmentModal('${a.id}')">
+                    <span class="m-appt-time">${esc(a.time)}</span>
+                    <div style="flex:1;min-width:0;">
+                      <div class="fw-700 text-sm" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(a.title)}</div>
+                      ${a.notes ? `<div class="text-xs text-muted" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(a.notes)}</div>` : ''}
+                    </div>
+                    <span class="badge badge-cyan" style="flex-shrink:0;">${esc(a.tag || 'Важно')}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="card" style="padding:12px;">
+            <div class="flex items-center justify-between gap-8 mb-8">
+              <div>
+                <div class="fw-700 text-sm">🎯 Задачи дня <span class="text-xs text-muted fw-500">· ~${estTotalMin} мин</span></div>
+              </div>
+              <div class="flex items-center gap-6">
+                ${doneDay > 0 ? `<button type="button" class="btn btn-xs ${ui.mobHideDoneTasks ? 'btn-primary' : 'btn-soft'}" onclick="ui.mobHideDoneTasks=!ui.mobHideDoneTasks;renderApp()">${ui.mobHideDoneTasks ? `Показать ✓ (${doneDay})` : 'Скрыть ✓'}</button>` : ''}
+                <button type="button" class="btn btn-soft btn-xs" onclick="resetDailyTasksCheckboxes()" title="Новый день — сбросить галочки">↻</button>
+              </div>
+            </div>
+
+            <form class="m-quick-form" onsubmit="quickAddDashTask(event)">
+              <input type="text" id="dash-quick-title" placeholder="Быстро добавить задачу..." required />
+              <button type="submit" class="btn btn-primary" aria-label="Добавить">+</button>
+            </form>
+
+            ${taskCategories.length > 2 ? `
+              <div class="m-cat-strip">
+                ${taskCategories.map(cat => {
+                  const cnt = cat === 'Все' ? scopeTasks.length : scopeTasks.filter(t => (t.category || 'Общее') === cat).length;
+                  return `<button type="button" class="btn ${(ui.taskCatFilter || 'Все') === cat ? 'btn-primary' : 'btn-soft'}" onclick="ui.taskCatFilter='${escJs(cat)}';renderApp()">${esc(cat)} (${cnt})</button>`;
+                }).join('')}
+              </div>
+            ` : ''}
+
+            <div class="m-task-list" id="flexible-task-list">
+              ${visibleDayTasks.length ? visibleDayTasks.map(renderMobTaskRow).join('') : `<div class="empty-state" style="padding:16px;">${ui.mobHideDoneTasks && doneDay > 0 ? 'Все активные задачи закрыты! 🎉' : 'Задач на сегодня пока нет'}</div>`}
+            </div>
+            <div class="text-xs text-muted mt-10" style="text-align:center;">Тап по задаче — изменить / порядок / удалить</div>
+          </div>
+        `;
+      } else if (sub === 'week') {
+        bodyHtml = `
+          <div class="card mb-12" style="padding:14px;">
+            <div class="flex items-center justify-between gap-8 mb-8">
+              <div>
+                <div class="card-title">🗓 Задачи на неделю</div>
+                <div class="card-subtitle">Выполнено ${weekDone} из ${weekTasks.length} · ${weekPct}%</div>
+              </div>
+              ${weekDone ? `<button type="button" class="btn btn-soft btn-xs" onclick="resetWeeklyTasksCheckboxes()">↻ Сброс</button>` : ''}
+            </div>
+            <div class="progress-track mb-10"><div class="progress-fill" style="width:${weekPct}%;"></div></div>
+            <form class="m-quick-form" onsubmit="quickAddWeekTask(event)">
+              <input type="text" id="week-quick-title" placeholder="Добавить цель на неделю..." required />
+              <button type="submit" class="btn btn-primary" aria-label="Добавить">+</button>
+            </form>
+            <div class="m-task-list">
+              ${weekTasks.length ? weekTasks.map(renderMobTaskRow).join('') : '<div class="empty-state" style="padding:14px;">Целей на эту неделю пока нет</div>'}
+            </div>
+          </div>
+
+          <div class="card" style="padding:14px;">
+            <div class="flex items-center justify-between gap-8 mb-8">
+              <div>
+                <div class="card-title">🔥 График (14 дней)</div>
+                <div class="card-subtitle">${sched.totalDays} дн. всего · серия ${sched.currentStreak} дн.</div>
+              </div>
+              <span class="badge badge-green">Рекорд: ${sched.bestStreak} дн.</span>
+            </div>
+            <div class="m-heat-grid mb-12">${heatHtml}</div>
+            <div class="flex items-center justify-between gap-8">
+              <span class="text-xs text-muted">Дата старта графика:</span>
+              <input type="date" style="width:auto;min-height:36px !important;padding:4px 8px;" value="${esc(state.profile.scheduleStartDate)}" onchange="state.profile.scheduleStartDate=this.value;saveState();renderApp()" />
+            </div>
+          </div>
+        `;
+      } else if (sub === 'timer') {
+        bodyHtml = `
+          <div class="card" style="padding:16px;">
+            <div class="flex gap-6 mb-12" style="display:grid;grid-template-columns:repeat(3,1fr);">
+              <button type="button" class="btn btn-sm ${ui.timer.mode === 'stopwatch' ? 'btn-primary' : 'btn-soft'}" onclick="setTimerMode('stopwatch')">Секундомер</button>
+              <button type="button" class="btn btn-sm ${ui.timer.mode === 'pomodoro' && !ui.timer.isBreak ? 'btn-primary' : 'btn-soft'}" onclick="setTimerMode('pomodoro', 25, false)">Фокус</button>
+              <button type="button" class="btn btn-sm ${ui.timer.mode === 'pomodoro' && ui.timer.isBreak ? 'btn-primary' : 'btn-soft'}" onclick="setTimerMode('pomodoro', 5, true)">☕ Перерыв</button>
+            </div>
+            ${ui.timer.mode === 'pomodoro' ? `
+              <div class="m-cat-strip mb-10">
+                ${[[15,'15 мин',false],[25,'25 мин',false],[45,'45 мин',false],[60,'60 мин',false],[5,'☕ 5 мин',true],[10,'☕ 10 мин',true]].map(([mins, lbl, brk]) => {
+                  const active = Math.round(ui.timer.targetSec / 60) === mins && Boolean(ui.timer.isBreak) === brk;
+                  return `<button type="button" class="btn ${active ? 'btn-primary' : 'btn-soft'}" onclick="setTimerMode('pomodoro', ${mins}, ${brk})">${lbl}</button>`;
+                }).join('')}
+              </div>
+            ` : ''}
+            <label class="field-label">Над чем работаю сейчас</label>
+            <select id="timer-task-select" onchange="ui.timer.taskId=this.value">
+              <option value="">— Свободная сессия —</option>
+              ${state.tasks.map(t => `<option value="${t.id}" ${ui.timer.taskId === t.id ? 'selected' : ''}>${esc(t.title)}</option>`).join('')}
+            </select>
+            <div class="timer-display m-timer-big" id="timer-display-el">${getTimerDisplayText()}</div>
+            <div class="flex flex-col gap-8">
+              <button type="button" class="btn btn-primary w-full" style="min-height:48px;font-size:1rem;" id="timer-toggle-btn" onclick="toggleTimer()">
+                ${ui.timer.running ? '⏸ Пауза' : '▶ Старт'}
+              </button>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <button type="button" class="btn btn-success" style="min-height:42px;" onclick="finishAndLogTimer()">✓ Записать</button>
+                <button type="button" class="btn btn-soft" style="min-height:42px;" onclick="resetTimer()">↺ Сбросить</button>
+              </div>
+            </div>
+            ${state.timerLog.filter(x => x.date === today).length ? `
+              <div class="mt-16">
+                <div class="text-xs text-muted fw-700 mb-6">Записано сегодня (${formatMinutesShort(todayTracked)}):</div>
+                ${state.timerLog.filter(x => x.date === today).slice(-6).reverse().map(l => `
+                  <div class="flex justify-between text-xs" style="padding:7px 0;border-bottom:1px solid rgba(var(--card-border-rgb),0.12);">
+                    <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:68%;">${esc(l.taskTitle)}</span>
+                    <span class="fw-700">${formatMinutesShort(l.seconds)} · ${esc(l.at)}</span>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      } else {
+        bodyHtml = `
+          ${renderStartBlock(false)}
+
+          <div class="card mb-12" style="padding:14px;">
+            <div class="flex items-center justify-between gap-8 mb-10 flex-wrap">
+              <div class="card-title">🌙 Итог дня</div>
+              <div class="flex gap-6">
+                <button type="button" class="btn btn-soft btn-xs" onclick="carryOverUnfinished()">↪ Остаток</button>
+                <button type="button" class="btn btn-soft btn-xs" onclick="openReviewsHistoryModal()">📜 История</button>
+              </div>
+            </div>
+            <div class="mb-10">
+              <label class="field-label">Как прошёл мой день?</label>
+              <textarea style="min-height:110px;" placeholder="Что было, что сделал, как себя чувствовал..." onchange="setDailyMetric('wins', this.value)">${esc(log.wins)}</textarea>
+            </div>
+            <div>
+              <label class="field-label">Что перенести на завтра?</label>
+              <textarea id="carry-over-textarea" style="min-height:80px;" placeholder="Без стресса — переносим спокойно..." onchange="setDailyMetric('carryOver', this.value)">${esc(log.carryOver)}</textarea>
+            </div>
+          </div>
+
+          <div class="card" style="padding:14px;">
+            <div class="flex items-center justify-between gap-8 mb-8">
+              <div class="card-title">🇬🇧 Слово дня</div>
+              <div class="flex gap-6">
+                ${wod ? `<button type="button" class="btn btn-soft btn-xs" onclick="speakEnglish('${escJs(wod.word)}')">🔊</button>` : ''}
+                <button type="button" class="btn btn-soft btn-xs" onclick="ui.wordOfDayIdx++;renderApp()">↻</button>
+                <button type="button" class="btn btn-soft btn-xs" onclick="navigate('english')">English →</button>
+              </div>
+            </div>
+            ${wod ? `
+              <div style="padding:12px;border-radius:12px;background:var(--surface-soft);">
+                <div class="flex items-center justify-between gap-8">
+                  <div style="font-size:1.2rem;font-weight:800;">${esc(wod.word)}</div>
+                  <span class="badge ${wod.status==='known'?'badge-green':wod.status==='learning'?'badge-amber':'badge-accent'}">${wod.status === 'known' ? 'Знаю' : wod.status === 'learning' ? 'Учу' : 'Новое'}</span>
+                </div>
+                ${wod.phonetic ? `<div class="text-xs text-muted">${esc(wod.phonetic)}</div>` : ''}
+                <div class="fw-700 mt-6" style="color:var(--accent-text);">${esc(wod.translation)}</div>
+                ${wod.example ? `<div class="text-sm text-muted mt-6" style="font-style:italic;">“${renderMarkedText(wod.example)}”</div>` : ''}
+              </div>
+            ` : '<div class="empty-state" style="padding:12px;">Добавь слова в разделе «English»</div>'}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="m-dash-tabs" role="tablist">
+          <button type="button" class="m-dash-tab ${sub==='today'?'active':''}" onclick="${setSub('today')}">Сегодня <span class="m-dash-tab-cnt">${doneDay}/${dayTasks.length}</span></button>
+          <button type="button" class="m-dash-tab ${sub==='week'?'active':''}" onclick="${setSub('week')}">Неделя <span class="m-dash-tab-cnt">${weekDone}/${weekTasks.length}</span></button>
+          <button type="button" class="m-dash-tab ${sub==='timer'?'active':''}" onclick="${setSub('timer')}">${ui.timer.running ? '<span class="pulse-dot" style="width:6px;height:6px;"></span>' : ''}Таймер</button>
+          <button type="button" class="m-dash-tab ${sub==='review'?'active':''}" onclick="${setSub('review')}">Итог</button>
+        </div>
+        ${bodyHtml}
+      `;
+    }
+
     function renderDashboard() {
       const today = todayISO(0);
       const log = getTodayLog(today);
@@ -6534,6 +7103,14 @@
       }
 
       const estTotalMin = filteredTasks.filter(t => !t.done).reduce((a, b) => a + (Number(b.estMinutes) || 0), 0);
+
+      if (typeof isMobilePhoneUi === 'function' && isMobilePhoneUi()) {
+        return renderMobileDashboard({
+          today, log, dayTasks, doneDay, pctDay, todayTracked, sched,
+          scopeTasks, weekTasks, weekDone, weekPct, taskCategories,
+          filteredTasks, hdToday, todayAppts, wod, eInfo, mInfo, heatHtml, estTotalMin
+        });
+      }
 
       return `
         <section class="section-hero">
@@ -7017,6 +7594,14 @@
               <input type="number" id="tf-sub" min="0" max="10" value="${t.subTarget || 0}" />
             </div>
           </div>
+          ${id ? `
+            <div class="flex gap-6 flex-wrap mt-12" style="padding-top:10px;border-top:1px solid rgba(var(--card-border-rgb),0.16);">
+              <button type="button" class="btn btn-soft btn-xs" onclick="moveTaskOrder('${id}', -1);showToast('Поднято выше')">↑ Выше</button>
+              <button type="button" class="btn btn-soft btn-xs" onclick="moveTaskOrder('${id}', 1);showToast('Опущено ниже')">↓ Ниже</button>
+              <button type="button" class="btn btn-success btn-xs" onclick="closeModal();startTimerForTask('${id}')">▶ Таймер</button>
+              <button type="button" class="btn btn-danger btn-xs" style="margin-left:auto;" onclick="deleteTask('${id}');closeModal();showToast('Задача удалена')">🗑 Удалить</button>
+            </div>
+          ` : ''}
           <div class="flex justify-between mt-16">
             <button type="button" class="btn btn-soft" onclick="closeModal()">Отмена</button>
             <button type="submit" class="btn btn-primary">Сохранить</button>
@@ -7239,6 +7824,9 @@
     function startTimerForTask(taskId) {
       ui.timer.taskId = taskId;
       ui.timer.isBreak = false;
+      if (typeof isMobilePhoneUi === 'function' && isMobilePhoneUi()) {
+        ui.dashMobSub = 'timer';
+      }
       if (!ui.timer.running) toggleTimer();
       if (ui.tab === 'dashboard') renderApp();
       showToast('Таймер запущен');
@@ -7326,8 +7914,11 @@
             <label class="field-label">Заметка</label>
             <input type="text" id="af-notes" value="${esc(a.notes)}" placeholder="Адрес, ссылка или что взять с собой" />
           </div>
-          <div class="flex justify-between mt-16">
-            <button type="button" class="btn btn-soft" onclick="closeModal()">Отмена</button>
+          <div class="flex justify-between gap-8 mt-16">
+            <div class="flex gap-6">
+              <button type="button" class="btn btn-soft" onclick="closeModal()">Отмена</button>
+              ${id ? `<button type="button" class="btn btn-danger" onclick="deleteAppointment('${id}');closeModal();showToast('Событие удалено')">🗑</button>` : ''}
+            </div>
             <button type="submit" class="btn btn-primary">Сохранить</button>
           </div>
         </form>
@@ -21394,7 +21985,9 @@
     function getMobileQuickActionConfig() {
       switch (ui.tab) {
         case 'dashboard':
-          return { label: '+ Задача', fn: () => openTaskModal(null, 'day') };
+          if ((ui.dashMobSub || 'today') === 'week') return { label: '+ На неделю', fn: () => openTaskModal(null, 'week') };
+          if ((ui.dashMobSub || 'today') === 'today') return { label: '+ Задача', fn: () => openTaskModal(null, 'day') };
+          return null;
         case 'calendar':
           return { label: '+ Событие', fn: () => openAppointmentModal(null, ui.calSelected || todayISO(0)) };
         case 'english':
